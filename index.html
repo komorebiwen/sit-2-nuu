@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>聯大數位行銷實戰營｜把創意變成職場競爭力</title>
+    <meta name="description" content="國立聯合大學數位行銷實務課程，結合業界講師、企業專案與實作教室，陪你打造求職作品集。">
+    <meta name="keywords" content="數位行銷,國立聯合大學,實務課程,大學生,職涯,產學合作">
+    <meta name="theme-color" content="#f8f7f1">
+    <link rel="icon" type="image/png" href="./img/favicon.png">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1d2921;
+            --muted: #667168;
+            --green: #245c3e;
+            --green-dark: #193e2c;
+            --lime: #d7ed69;
+            --paper: #f8f7f1;
+            --line: #d8d9cf;
+            --white: #fffefa;
+            --max: 1200px;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font: 16px/1.7 "DM Sans", "Noto Sans TC", sans-serif;
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font: inherit; }
+        img { display: block; max-width: 100%; }
+        .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 16px;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--green); }
+        h1, h2, h3, p { margin-top: 0; }
+        h2 {
+            margin-bottom: 14px;
+            font-size: clamp(32px, 4vw, 52px);
+            line-height: 1.2;
+            letter-spacing: -.04em;
+        }
+        .section-intro { max-width: 600px; color: var(--muted); }
+        .section-heading { margin-bottom: 42px; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 50px;
+            padding: 0 23px;
+            border: 1px solid var(--green);
+            border-radius: 999px;
+            background: var(--green);
+            color: white;
+            font-weight: 700;
+            transition: background .2s, color .2s, transform .2s;
+        }
+        .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+        .button-light { background: transparent; color: var(--green); }
+        .button-light:hover { color: white; }
+        .arrow { font-size: 20px; line-height: 1; }
+
+        .topbar { border-bottom: 1px solid var(--line); }
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 82px;
+        }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+        .brand-mark {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: var(--lime);
+            font-size: 18px;
+        }
+        .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .07em; }
+        .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); font-size: 13px; font-weight: 600; }
+        .nav-links a:not(.button):hover { color: var(--green); }
+        .nav-links .button { min-height: 42px; padding-inline: 18px; font-size: 12px; }
+
+        .hero { position: relative; overflow: hidden; padding: 76px 0 88px; }
+        .hero::before {
+            position: absolute;
+            z-index: -1;
+            top: 4%;
+            right: -8%;
+            width: 52vw;
+            height: 52vw;
+            max-height: 660px;
+            max-width: 660px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #e6eead 0, #e6eead66 38%, transparent 70%);
+            content: "";
+        }
+        .hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 5%; }
+        .hero-copy { position: relative; z-index: 1; padding-left: 3%; }
+        .hero h1 { max-width: 560px; margin-bottom: 18px; font-size: clamp(48px, 6.5vw, 86px); line-height: 1.12; letter-spacing: -.065em; }
+        .hero h1 span { color: var(--green); }
+        .hero-copy > p:not(.eyebrow) { max-width: 440px; margin-bottom: 28px; color: var(--muted); }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+        .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 34px; color: var(--muted); font-size: 12px; }
+        .note-dot { width: 8px; height: 8px; border-radius: 50%; background: #94ae36; }
+        .hero-visual { position: relative; min-height: 490px; }
+        .hero-image {
+            position: absolute;
+            inset: 0 0 28px 5%;
+            width: 95%;
+            height: calc(100% - 28px);
+            border-radius: 46% 46% 20px 20px;
+            object-fit: cover;
+        }
+        .hero-sticker {
+            position: absolute;
+            right: -8px;
+            bottom: 0;
+            width: 180px;
+            padding: 20px;
+            border-radius: 18px;
+            background: var(--lime);
+            transform: rotate(3deg);
+        }
+        .hero-sticker strong { display: block; font-size: 23px; line-height: 1.2; }
+        .hero-sticker span { font-size: 12px; }
+        .hero-caption { position: absolute; top: 18px; left: 0; padding: 8px 13px; border-radius: 99px; background: var(--white); font-size: 11px; font-weight: 700; }
+
+        .ticker { overflow: hidden; border-block: 1px solid var(--line); background: #f1f0e9; }
+        .ticker-track { display: flex; width: max-content; gap: 30px; padding: 13px 0; color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+        .ticker-track span::after { content: "✳"; margin-left: 30px; color: #a4b83a; }
+
+        section.content-section { padding: 100px 0; }
+        .teachers { background: #f1f0e9; }
+        .teacher-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .teacher-card {
+            overflow: hidden;
+            padding: 22px;
+            border: 1px solid #e3e3da;
+            border-radius: 18px;
+            background: var(--white);
+            transition: transform .25s, box-shadow .25s;
+        }
+        .teacher-card:hover { transform: translateY(-7px); box-shadow: 0 18px 34px #1d29211c; }
+        .teacher-photo { width: 100%; aspect-ratio: 1.3; border-radius: 12px; object-fit: cover; background: #e6e8df; }
+        .teacher-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 7px; }
+        .teacher-meta h3 { margin: 0; font-size: 20px; }
+        .tag { padding: 4px 10px; border-radius: 99px; background: #edf2d3; color: var(--green); font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .teacher-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+        .center-action { margin-top: 34px; text-align: center; }
+
+        .classroom-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 7%; }
+        .carousel { position: relative; }
+        .carousel-image { width: 100%; aspect-ratio: 1.25; border-radius: 20px; object-fit: cover; background: #e4e6dc; }
+        .carousel-label { position: absolute; bottom: 18px; left: 18px; padding: 7px 13px; border-radius: 99px; background: #fffefaed; font-size: 12px; font-weight: 700; }
+        .carousel-controls { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+        .carousel-controls button {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--green);
+            cursor: pointer;
+            font-size: 19px;
+        }
+        .carousel-controls button:hover { background: var(--lime); }
+        .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+        .feature-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+        .feature-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 11px; background: #e9edcf; color: var(--green); font-size: 16px; }
+
+        .partners { background: var(--green-dark); color: white; }
+        .partners .eyebrow, .partners .section-intro { color: #c9d6cb; }
+        .partners .eyebrow::before { background: var(--lime); }
+        .partner-logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 40px 0 62px; }
+        .partner-logo { display: grid; min-height: 78px; place-items: center; border: 1px solid #ffffff36; border-radius: 12px; color: #e7eddc; font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+        .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .project-card { overflow: hidden; border-radius: 16px; background: #ffffff10; }
+        .project-card img { width: 100%; aspect-ratio: 1.45; object-fit: cover; }
+        .project-copy { padding: 19px; }
+        .project-copy small { color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+        .project-copy h3 { margin: 7px 0; font-size: 18px; }
+        .project-copy p { margin: 0; color: #c9d6cb; font-size: 13px; }
+        .partner-cta { margin-top: 28px; }
+        .partners .button { border-color: var(--lime); background: var(--lime); color: var(--green-dark); }
+        .partners .button:hover { background: white; }
+
+        .contact { background: #f1f0e9; }
+        .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 7%; }
+        .contact-details { display: grid; gap: 20px; margin: 32px 0; }
+        .contact-item { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; }
+        .contact-item .feature-icon { width: 42px; height: 42px; }
+        .contact-item strong { display: block; margin: 0 0 2px; font-size: 14px; }
+        .contact-item span, .contact-item a { color: var(--muted); font-size: 13px; }
+        .social-links { display: flex; flex-wrap: wrap; gap: 9px; }
+        .social-links a { padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; font-weight: 600; }
+        .social-links a:hover { border-color: var(--green); color: var(--green); }
+        .map { width: 100%; height: 210px; margin-top: 26px; border: 0; border-radius: 16px; }
+        .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 26px; border: 1px solid #e1e2d9; border-radius: 20px; background: var(--white); }
+        .field { display: grid; gap: 7px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { font-size: 12px; font-weight: 700; }
+        .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #dfe1d7; border-radius: 10px; outline: none; background: #fff; color: var(--ink); }
+        .field textarea { min-height: 112px; resize: vertical; }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px #245c3e18; }
+        .contact-form .button { grid-column: 1 / -1; justify-self: start; cursor: pointer; }
+        .form-note { grid-column: 1 / -1; margin: -5px 0 0; color: var(--muted); font-size: 11px; }
+        footer { padding: 25px 0; background: var(--green-dark); color: #dbe3da; font-size: 12px; }
+        .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+
+        @media (max-width: 850px) {
+            .wrap { width: min(var(--max), calc(100% - 40px)); }
+            .nav { min-height: 72px; }
+            .nav-links { gap: 15px; }
+            .nav-links > a:not(.button) { display: none; }
+            .hero { padding: 55px 0 68px; }
+            .hero-grid { grid-template-columns: 1fr 1fr; gap: 2%; }
+            .hero-visual { min-height: 410px; }
+            .teacher-grid { gap: 14px; }
+            .teacher-card { padding: 14px; }
+            .partner-logos { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 620px) {
+            .wrap { width: calc(100% - 36px); }
+            .nav-links .button { min-height: 38px; padding-inline: 13px; }
+            .hero { padding: 44px 0 58px; }
+            .hero-grid, .classroom-grid, .contact-grid { grid-template-columns: 1fr; }
+            .hero-copy { padding: 0; }
+            .hero h1 { font-size: clamp(48px, 15vw, 70px); }
+            .hero-visual { min-height: 340px; margin-top: 28px; }
+            .hero-image { left: 0; width: 100%; }
+            .hero-sticker { right: 0; width: 150px; padding: 14px; }
+            section.content-section { padding: 70px 0; }
+            .section-heading { margin-bottom: 28px; }
+            .teacher-grid { grid-template-columns: 1fr; }
+            .teacher-card { display: grid; grid-template-columns: 112px 1fr; align-items: center; column-gap: 16px; }
+            .teacher-photo { grid-row: span 2; aspect-ratio: 1; }
+            .teacher-meta { align-self: end; margin: 0 0 5px; }
+            .teacher-meta h3 { font-size: 17px; }
+            .teacher-card p { align-self: start; font-size: 12px; }
+            .classroom-copy { margin-top: 30px; }
+            .partner-logos { margin: 30px 0 42px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .project-card { display: grid; grid-template-columns: 38% 1fr; align-items: center; }
+            .project-card img { height: 100%; aspect-ratio: auto; }
+            .project-copy { padding: 14px; }
+            .project-copy h3 { font-size: 15px; }
+            .contact-grid { gap: 38px; }
+            .contact-form { padding: 19px; }
+            .footer-inner { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav wrap" aria-label="主要導覽">
+            <a class="brand" href="#top" aria-label="聯大數位行銷實戰營首頁">
+                <span class="brand-mark">↗</span>
+                <span>聯大數位行銷<small>UNU DIGITAL MARKETING</small></span>
+            </a>
+            <div class="nav-links">
+                <a href="#teachers">業師陣容</a>
+                <a href="#classroom">實作教室</a>
+                <a href="#partners">產學合作</a>
+                <a class="button" href="#contact">預約課程諮詢 <span class="arrow">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-grid wrap">
+                <div class="hero-copy">
+                    <p class="eyebrow">Learn it. Make it. Launch it.</p>
+                    <h1>讓你的創意<br>成為<span>職場優勢</span></h1>
+                    <p>不只學行銷，更要親手做出成果。跟著業界講師完成真實專案，累積作品集，提早準備下一個職涯機會。</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#contact">探索課程 <span class="arrow">↗</span></a>
+                        <a class="button button-light" href="#partners">看看學長姐成果</a>
+                    </div>
+                    <div class="hero-note"><span class="note-dot"></span>為大學生與應屆畢業生打造的實戰學習</div>
+                </div>
+                <div class="hero-visual">
+                    <img class="hero-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="年輕團隊圍坐討論行銷專案">
+                    <span class="hero-caption">從校園出發，連結真實產業</span>
+                    <div class="hero-sticker"><strong>IDEA → IMPACT</strong><span>把想法，做成看得見的成果。</span></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker" aria-label="課程關鍵字">
+            <div class="ticker-track" aria-hidden="true">
+                <span>策略思考</span><span>數位行銷</span><span>企業實戰</span><span>作品集養成</span><span>職涯加速</span><span>策略思考</span><span>數位行銷</span><span>企業實戰</span><span>作品集養成</span><span>職涯加速</span>
+            </div>
+        </div>
+
+        <section class="content-section teachers" id="teachers">
+            <div class="wrap">
+                <div class="section-heading">
+                    <p class="eyebrow">Meet your mentors</p>
+                    <h2>把業界經驗，變成你的超能力</h2>
+                    <p class="section-intro">從策略到執行，和正在第一線解決問題的實務工作者一起學。課堂之外，也有專屬回饋與職涯建議。</p>
+                </div>
+                <div class="teacher-grid">
+                    <article class="teacher-card">
+                        <img class="teacher-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="數位策略講師照片" loading="lazy">
+                        <div class="teacher-meta"><h3>林志遠</h3><span class="tag">數位策略</span></div>
+                        <p>品牌數位轉型顧問，擅長把市場洞察轉化為可執行的成長策略。</p>
+                    </article>
+                    <article class="teacher-card">
+                        <img class="teacher-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="社群行銷講師照片" loading="lazy">
+                        <div class="teacher-meta"><h3>陳怡安</h3><span class="tag">社群內容</span></div>
+                        <p>社群內容策略師，陪伴多個新創品牌找到受眾、說出自己的品牌故事。</p>
+                    </article>
+                    <article class="teacher-card">
+                        <img class="teacher-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="成效行銷講師照片" loading="lazy">
+                        <div class="teacher-meta"><h3>張凱翔</h3><span class="tag">成效分析</span></div>
+                        <p>成效行銷與數據分析專家，帶你從數字中讀懂顧客並優化每一次投放。</p>
+                    </article>
+                </div>
+                <div class="center-action"><a class="button button-light" href="#contact">查看更多講師資訊 <span class="arrow">↗</span></a></div>
+            </div>
+        </section>
+
+        <section class="content-section" id="classroom">
+            <div class="classroom-grid wrap">
+                <div class="carousel" aria-label="教室與設備照片輪播">
+                    <img class="carousel-image" id="classroom-image" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="明亮寬敞的現代化共學空間">
+                    <span class="carousel-label" id="classroom-caption">明亮舒適的共學空間</span>
+                    <div class="carousel-controls">
+                        <button type="button" id="carousel-prev" aria-label="上一張教室照片">←</button>
+                        <button type="button" id="carousel-next" aria-label="下一張教室照片">→</button>
+                    </div>
+                </div>
+                <div class="classroom-copy">
+                    <p class="eyebrow">A space to create</p>
+                    <h2>好的學習，<br>從好空間開始</h2>
+                    <p class="section-intro">舒適明亮的教室、完善的數位設備，讓每一次討論都能快速變成實際行動。一起練習、一起提案、一起完成作品。</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon">⌘</span>高效能電腦設備</li>
+                        <li><span class="feature-icon">◉</span>高速無線網路</li>
+                        <li><span class="feature-icon">▣</span>高畫質投影設備</li>
+                        <li><span class="feature-icon">✦</span>數位行銷軟體</li>
+                        <li><span class="feature-icon">◌</span>影音錄製器材</li>
+                        <li><span class="feature-icon">↗</span>團隊實作空間</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section partners" id="partners">
+            <div class="wrap">
+                <div class="section-heading">
+                    <p class="eyebrow">Learn with the industry</p>
+                    <h2>真實題目，累積真實實力</h2>
+                    <p class="section-intro">透過企業專案、產業分享與實習參訪，把課堂練習延伸到真實市場，並將每一次成果收進你的個人作品集。</p>
+                </div>
+                <div class="partner-logos" aria-label="合作領域">
+                    <div class="partner-logo">DIGITAL</div>
+                    <div class="partner-logo">E-COMMERCE</div>
+                    <div class="partner-logo">SOCIAL</div>
+                    <div class="partner-logo">BRANDING</div>
+                    <div class="partner-logo">AI LAB</div>
+                    <div class="partner-logo">WEB STUDIO</div>
+                </div>
+                <div class="project-grid">
+                    <article class="project-card">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="學生團隊進行品牌行銷提案" loading="lazy">
+                        <div class="project-copy"><small>BRAND STRATEGY</small><h3>地方品牌數位再出發</h3><p>從受眾研究到內容企劃，為在地品牌提出全新溝通方案。</p></div>
+                    </article>
+                    <article class="project-card">
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="團隊合作討論數位行銷成果" loading="lazy">
+                        <div class="project-copy"><small>SOCIAL CAMPAIGN</small><h3>社群內容實戰企劃</h3><p>規劃完整社群主題與內容日曆，讓品牌訊息有效觸及受眾。</p></div>
+                    </article>
+                    <article class="project-card">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="電腦螢幕上的行銷成效數據" loading="lazy">
+                        <div class="project-copy"><small>DATA &amp; GROWTH</small><h3>用數據找到成長機會</h3><p>實際分析網站與廣告數據，提出可測量、可優化的成長策略。</p></div>
+                    </article>
+                </div>
+                <div class="partner-cta"><a class="button" href="mailto:service@example.com?subject=%E4%BC%81%E6%A5%AD%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2">企業合作洽詢 <span class="arrow">↗</span></a></div>
+            </div>
+        </section>
+
+        <section class="content-section contact" id="contact">
+            <div class="contact-grid wrap">
+                <div>
+                    <p class="eyebrow">Let’s get in touch</p>
+                    <h2>準備好，<br>開始你的下一步了嗎？</h2>
+                    <p class="section-intro">想了解課程內容、合作方式或適合自己的學習方向？歡迎和我們聊聊。</p>
+                    <div class="contact-details">
+                        <div class="contact-item"><span class="feature-icon">☎</span><div><strong>電話聯絡</strong><a href="tel:037123456">037-123456</a></div></div>
+                        <div class="contact-item"><span class="feature-icon">✉</span><div><strong>電子信箱</strong><a href="mailto:service@example.com">service@example.com</a></div></div>
+                        <div class="contact-item"><span class="feature-icon">⌖</span><div><strong>課程單位</strong><span>國立聯合大學數位行銷實務課程<br>苗栗縣苗栗市南勢里聯大2號</span></div></div>
+                        <div class="contact-item"><span class="feature-icon">◷</span><div><strong>服務時間</strong><span>週一至週五 09:00–17:00</span></div></div>
+                    </div>
+                    <div class="social-links" aria-label="社群媒體">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook ↗</a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+                        <a href="https://line.me/" target="_blank" rel="noreferrer">LINE ↗</a>
+                    </div>
+                    <iframe class="map" title="國立聯合大學位置地圖" loading="lazy" src="https://www.google.com/maps?q=%E8%8B%97%E6%A0%97%E7%B8%A3%E8%8B%97%E6%A0%97%E5%B8%82%E5%8D%97%E5%8B%A2%E9%87%8C%E8%81%AF%E5%A4%A72%E8%99%9F&amp;output=embed"></iframe>
+                </div>
+                <form class="contact-form" action="mailto:service@example.com" method="post" enctype="text/plain">
+                    <div class="field"><label for="name">姓名 *</label><input id="name" name="姓名" autocomplete="name" required placeholder="請輸入姓名"></div>
+                    <div class="field"><label for="email">電子信箱 *</label><input id="email" name="電子信箱" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+                    <div class="field"><label for="phone">聯絡電話</label><input id="phone" name="聯絡電話" type="tel" autocomplete="tel" placeholder="方便聯絡的電話"></div>
+                    <div class="field"><label for="course">感興趣的課程</label><select id="course" name="感興趣的課程"><option value="">請選擇課程方向</option><option>數位行銷策略</option><option>社群媒體經營</option><option>品牌形象設計</option><option>AI 與數位應用</option><option>企業專案合作</option></select></div>
+                    <div class="field full"><label for="message">留言內容</label><textarea id="message" name="留言內容" placeholder="告訴我們你想了解的內容"></textarea></div>
+                    <button class="button" type="submit">送出詢問 <span class="arrow">↗</span></button>
+                    <p class="form-note">送出後將開啟你的電子郵件應用程式寄送資料。</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner wrap">
+            <span>© 國立聯合大學數位行銷實務課程</span>
+            <span>Learn by doing. Grow with purpose.</span>
+        </div>
+    </footer>
+    <script>
+        const classroomSlides = [
+            {
+                src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85",
+                alt: "明亮寬敞的現代化共學空間",
+                caption: "明亮舒適的共學空間"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=85",
+                alt: "配備完善的團隊討論與工作環境",
+                caption: "適合團隊討論的工作環境"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=85",
+                alt: "自然採光的現代教學空間",
+                caption: "自然採光的實作教室"
+            }
+        ];
+        let currentSlide = 0;
+        const classroomImage = document.querySelector("#classroom-image");
+        const classroomCaption = document.querySelector("#classroom-caption");
+
+        function showSlide(direction) {
+            currentSlide = (currentSlide + direction + classroomSlides.length) % classroomSlides.length;
+            const slide = classroomSlides[currentSlide];
+            classroomImage.src = slide.src;
+            classroomImage.alt = slide.alt;
+            classroomCaption.textContent = slide.caption;
+        }
+
+        document.querySelector("#carousel-prev").addEventListener("click", () => showSlide(-1));
+        document.querySelector("#carousel-next").addEventListener("click", () => showSlide(1));
+    </script>
+</body>
+</html>
